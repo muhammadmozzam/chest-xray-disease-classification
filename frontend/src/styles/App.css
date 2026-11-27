@@ -1,0 +1,47 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #1e1e2f; /* Dark background */
+  color: #e0e0e0; /* Light text */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: 20px;
+}
+
+.container {
+  background-color: #2c2c44;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #82aaff; /* Accent color */
+}
+
+/* Add more styles for ImageUpload.css and ResultsDisplay.css as needed */
+
+.loader {
+  border: 5px solid #4a4a6a;
+  border-top: 5px solid #82aaff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.error-message {
+  color: #ff6b6b;
+  background-color: #4d2424;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 15px;
+}

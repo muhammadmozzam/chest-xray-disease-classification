@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.keras
+*.pt
+*.pth
+*.onnx
+node_modules/
+dist/
+.env
+data/
+results/
+static/uploads/
+static/grad_cam_outputs/
