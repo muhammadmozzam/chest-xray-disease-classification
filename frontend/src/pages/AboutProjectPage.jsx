@@ -1,10 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-// import './AboutProjectPage.css';
 
 function AboutProjectPage() {
     const contentRef = useRef(null);
-    // GSAP: Use refs for different text blocks, images, etc., to animate them in.
 
     useEffect(() => {
         if (contentRef.current) {
@@ -13,33 +11,38 @@ function AboutProjectPage() {
     }, []);
 
     return (
-        <div ref={contentRef} style={{padding: '20px', maxWidth: '800px', margin: 'auto'}}> {/* Add CSS Class */}
-            <h2>About Our Project: Hybrid Lung Infections Detection</h2>
+        <div ref={contentRef} style={{padding: '20px', maxWidth: '800px', margin: 'auto'}}>
+            <h2>About this project: Chest X-ray finding detection</h2>
             <p>
-                This Final Year Project, "Hybrid Lungs Infections Detection System using X-Ray Image in Deep Learning," 
-                aims to develop an intelligent system capable of identifying multiple lung conditions such as Pneumonia, 
-                Tuberculosis, COVID-19, and signs indicative of Lung Cancer and COPD from chest X-ray images.
+                This app flags 14 common findings on frontal chest X-rays (for example effusion, cardiomegaly,
+                pneumothorax and pneumonia) and shows a Grad-CAM heatmap of where the model looked.
+                It is a research prototype for learning, not a medical device, and must not be used for diagnosis.
             </p>
             <section>
-                <h3>Problem Statement</h3>
+                <h3>The model</h3>
                 <p>
-                    Early and accurate diagnosis of lung diseases is critical for effective treatment and patient outcomes. 
-                    Manual interpretation of X-rays can be time-consuming, subjective, and challenging in resource-limited settings 
-                    or areas with a shortage of expert radiologists. Our project seeks to address this by providing an 
-                    AI-powered decision support tool.
+                    A DenseNet121 network, pretrained on ImageNet and fine-tuned on the NIH ChestX-ray14 dataset
+                    (112,120 X-rays from 30,805 patients). Training and testing use the official patient-level split,
+                    so no patient appears in both. On 25,596 test X-rays from 2,797 unseen patients it reaches a mean
+                    AUC of 0.80 across the 14 findings.
                 </p>
             </section>
             <section>
-                <h3>Objectives</h3>
+                <h3>Project history</h3>
                 <ul>
-                    <li>Develop a robust deep learning model for multi-label lung disease classification.</li>
-                    <li>Integrate various X-ray datasets to train the model.</li>
-                    <li>Provide a user-friendly interface for image upload and result visualization.</li>
-                    <li>Incorporate explainability features (like Grad-CAM) to highlight areas of interest in X-rays.</li>
-                    <li>Achieve a stable and demonstrable prototype showcasing the potential of AI in medical imaging.</li>
+                    <li>2025: first version with a small Keras CNN trained on several mixed datasets. When re-tested in 2026 it scored below chance (AUC 0.43).</li>
+                    <li>2026: retrained from scratch with a single dataset, a patient-level split and DenseNet121.</li>
+                    <li>Tuberculosis and COVID-19, which the 2025 version tried to detect, are not part of the current model.</li>
                 </ul>
             </section>
-            {/* GSAP: Add more sections, images, and animate them with GSAP */}
+            <section>
+                <h3>Limitations</h3>
+                <ul>
+                    <li>NIH labels were extracted automatically from radiology reports and contain errors.</li>
+                    <li>All images come from one hospital system; accuracy on other hospitals has not been tested yet.</li>
+                    <li>A heatmap shows where the model looked, not proof that it reasoned correctly.</li>
+                </ul>
+            </section>
         </div>
     );
 }
