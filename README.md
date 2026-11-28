@@ -27,11 +27,27 @@ The new version fixes both: one dataset, the official patient-level split.
 | Model | DenseNet121 (ImageNet weights), 224×224, 14 sigmoid outputs, AdamW, one-cycle schedule, mixed precision, 5 epochs |
 | Metric | AUC per finding and the mean, on the official test patients |
 
-## Results
+## Results (Kaggle run, 27 Nov 2026)
 
-*Training run pending; the table will be filled with the measured test AUCs.*
+Test set: the official NIH test list, 25,596 images from 2,797 patients that the model never saw.
+Training: 77,860 images (25,208 patients); validation: 8,664 images (2,800 patients).
+Best validation mean AUC was 0.841 (epoch 4 of 5).
 
-For reference, published DenseNet121 results on this split report a mean AUC of roughly 0.80–0.84.
+| Finding | Test AUC | | Finding | Test AUC |
+|---|---|---|---|---|
+| Emphysema | 0.896 | | Hernia | 0.830 |
+| Cardiomegaly | 0.889 | | Effusion | 0.828 |
+| Pneumothorax | 0.862 | | Fibrosis | 0.822 |
+| Edema | 0.848 | | Mass | 0.818 |
+| Pleural thickening | 0.775 | | Nodule | 0.753 |
+| Atelectasis | 0.768 | | Consolidation | 0.750 |
+| Pneumonia | 0.713 | | Infiltration | 0.697 |
+| **Mean (14 findings)** | **0.803** | | | |
+
+- The mean test AUC went from **0.43** (2025 model, below chance) to **0.80**.
+- This is in the range published DenseNet121 baselines report on the same official split (roughly 0.80–0.84), after only 5 epochs at 224×224.
+- Large, visible findings (emphysema, cardiomegaly, pneumothorax) are detected best; diffuse ones (infiltration, pneumonia) worst, which matches what earlier papers report and the known label noise for those findings.
+- Grad-CAM heatmaps for example test images are saved by `src/gradcam_examples.py` to `results/gradcam/`.
 
 ## Run it
 
@@ -55,6 +71,19 @@ cd server && python app.py          # http://127.0.0.1:5000
 # React app
 cd frontend && yarn && yarn dev     # http://localhost:5173
 ```
+
+## Updates
+
+This is a 2025 project that I am now updating. The original code stays in `original/`, unchanged, so the history is visible.
+
+| Date | What changed |
+|---|---|
+| Mar–Jul 2025 | Original version: Keras CNN on mixed datasets (6 classes), Flask server with Grad-CAM, React app. |
+| Nov 2026 | Re-checked the 2025 model: test AUC 0.43, below chance. Found two design flaws (random image split instead of patient split; each disease from a different source dataset). |
+| Nov 2026 | Rebuilt the training pipeline in PyTorch: NIH ChestX-ray14 only, official patient-level split, DenseNet121, per-finding AUC. |
+| Nov 2026 | New Flask server for the retrained model, same `/predict` JSON as the 2025 server, so the React app works unchanged. Grad-CAM moved to a hook that works with DenseNet's in-place ReLU. |
+| 27 Nov 2026 | Full training run on Kaggle: mean test AUC 0.803 (table above). Updated the app's About page to describe the new model honestly. |
+| Next | Publish the trained weights, add Grad-CAM example figures here, and test on a second hospital's X-rays (e.g. CheXpert or PadChest) to see how well it transfers. |
 
 ## Repository layout
 
