@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Chest X-ray finding detection: patient-level DenseNet-121 baseline on ChestX-ray14"
+type: software
+authors:
+  - family-names: Mozzam
+    given-names: Muhammad
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0008-1075-8778"
+repository-code: "https://github.com/muhammadmozzam/chest-xray-disease-classification"
+license: MIT
+keywords: [chest X-ray, ChestX-ray14, DenseNet, data leakage, Grad-CAM]

@@ -72,6 +72,11 @@ cd server && python app.py          # http://127.0.0.1:5000
 cd frontend && yarn && yarn dev     # http://localhost:5173
 ```
 
+## Report and article
+- **Technical report:** *From below chance to a sound baseline: two common pitfalls in a chest X-ray classification pipeline and a patient-level DenseNet-121 evaluation on ChestX-ray14.* M. Mozzam, 2026. Zenodo. _DOI will be added here when posted._
+- **Article:** *My chest X-ray model scored below a coin flip. Here is what I got wrong, and how I fixed it.* Medium. _Link will be added here._
+- Per-finding test AUC: [`results/test_auc.csv`](results/test_auc.csv)
+
 ## Updates
 
 This is a 2025 project that I am now updating. The original code stays in `original/`, unchanged, so the history is visible.
@@ -83,6 +88,7 @@ This is a 2025 project that I am now updating. The original code stays in `origi
 | Nov 2026 | Rebuilt the training pipeline in PyTorch: NIH ChestX-ray14 only, official patient-level split, DenseNet121, per-finding AUC. |
 | Nov 2026 | New Flask server for the retrained model, same `/predict` JSON as the 2025 server, so the React app works unchanged. Grad-CAM moved to a hook that works with DenseNet's in-place ReLU. |
 | 27 Nov 2026 | Full training run on Kaggle: mean test AUC 0.803 (table above). Updated the app's About page to describe the new model honestly. |
+| 30 Nov 2026 | Added the results table, a citation file, and the report and article (above). |
 | Next | Publish the trained weights, add Grad-CAM example figures here, and test on a second hospital's X-rays (e.g. CheXpert or PadChest) to see how well it transfers. |
 
 ## Repository layout
