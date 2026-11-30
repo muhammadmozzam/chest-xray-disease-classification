@@ -1,0 +1,17 @@
+# DenseNet-121, official NIH test list (25,596 images, 2,797 patients); Kaggle run 27 Nov 2026
+finding,test_auc
+Atelectasis,0.7682
+Cardiomegaly,0.8892
+Effusion,0.8283
+Infiltration,0.6969
+Mass,0.8183
+Nodule,0.7533
+Pneumonia,0.7125
+Pneumothorax,0.8619
+Consolidation,0.7498
+Edema,0.8478
+Emphysema,0.8955
+Fibrosis,0.8218
+Pleural_Thickening,0.7748
+Hernia,0.8300
+mean,0.8035
